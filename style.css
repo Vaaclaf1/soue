@@ -1,0 +1,402 @@
+/* =========================================
+   1. ZÁKLAD
+   ========================================= */
+:root {
+    --logo-green: #2e7d32;   
+    --logo-red: #c62828;     
+    --logo-yellow: #f9a825; 
+    --logo-black: #1a1a1a;
+    --text-main: #222;
+    --white: #fff;
+    --bg-light: #f4f6f8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Roboto', sans-serif; color: var(--text-main); line-height: 1.5; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* =========================================
+   2. NAVIGACE
+   ========================================= */
+.navbar { background: var(--white); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.nav-container { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; height: 80px; }
+.logo-img-full { height: 60px; width: auto; }
+
+.nav-menu { display: flex; align-items: center; gap: 20px; }
+.nav-links { display: flex; gap: 20px; list-style: none; }
+.nav-links a { font-weight: 500; text-transform: uppercase; font-size: 0.9rem; color: var(--logo-black); }
+.nav-btn { display: inline-block; }
+.menu-toggle { display: none; font-size: 2rem; cursor: pointer; color: var(--logo-black); }
+.brand-stripe { height: 4px; background: linear-gradient(to right, var(--logo-green) 33%, var(--logo-red) 33%, var(--logo-red) 66%, var(--logo-yellow) 66%); }
+
+/* =========================================
+   3. HERO (S přirozenou fotkou a stínováním)
+   ========================================= */
+.hero {
+    /* 1. vrstva: Lineární gradient od tmavší černé (dole) po světlejší (nahoře).
+       Zajistí, že text je perfektně vidět, ale fotka neztratí barvy.
+    */
+    background: 
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7)),
+        url('soue.jpg'); /* Ujisti se, že název souboru sedí */
+        
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Parallax efekt - obrázek stojí, web se hýbe (vypadá to "dražší") */
+    background-attachment: fixed;
+    
+    padding: 300px 0;
+    text-align: center;
+    color: var(--white);
+    position: relative;
+}
+
+.hero h1 { 
+    font-size: 3.5rem; 
+    margin-bottom: 20px; 
+    font-weight: 800; 
+    text-transform: uppercase;
+    /* Silnější stín pod textem, aby "vyskocil" z fotky */
+    text-shadow: 0 4px 15px rgba(0,0,0,0.6); 
+    letter-spacing: 1px;
+}
+
+.hero p { 
+    font-size: 1.3rem; 
+    margin-bottom: 40px; 
+    opacity: 0.95; 
+    max-width: 700px; 
+    margin-inline: auto; 
+    line-height: 1.6;
+    font-weight: 400;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+}
+
+/* Tlačítko necháme výrazné zelené, aby ladilo s identitou */
+.btn-primary { 
+    background: var(--logo-green); 
+    color: #fff; 
+    padding: 15px 40px; 
+    border-radius: 50px; /* Kulatější tlačítko vypadá moderněji */
+    font-weight: 700; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border: 2px solid var(--logo-green); /* Pevný okraj */
+}
+
+.btn-primary:hover {
+    background: transparent; /* Po najetí zprůhlední */
+    color: #fff;
+    border-color: #fff; /* A zbyde jen bílý rámeček */
+    transform: translateY(-3px);
+}
+
+/* Mobilní úprava - na mobilu parallax vypínáme (kvůli výkonu a chybám prohlížečů) */
+@media (max-width: 768px) {
+    .hero {
+        background-attachment: scroll; 
+        padding: 100px 20px;
+    }
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+}
+/* =========================================
+   4. AKČNÍ LIŠTA
+   ========================================= */
+.action-bar { background: var(--logo-black); }
+.action-grid { display: flex; }
+.action-item {
+    flex: 1; text-align: center; padding: 20px 10px; color: var(--white);
+    border-right: 1px solid #333; display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.action-item:hover { background: var(--logo-red); }
+.action-item i { font-size: 1.8rem; }
+.action-item:last-child { border: none; }
+
+/* =========================================
+   5. DLAŽDICE OBORŮ
+   ========================================= */
+.section { padding: 60px 0; }
+.section-title { text-align: center; margin-bottom: 40px; font-size: 2rem; font-weight: 700; text-transform: uppercase; }
+
+.tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.tile {
+    position: relative;
+    height: 300px;
+    color: var(--white);
+    padding: 20px;
+    text-align: center;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    overflow: hidden;
+}
+
+.tile-content { 
+    z-index: 2; 
+    transition: transform 0.4s ease, opacity 0.4s ease; 
+}
+.tile-icon { font-size: 3rem; margin-bottom: 10px; opacity: 0.8; display: block; margin-left: auto; margin-right: auto; }
+.tile h3 { font-size: 1.4rem; margin-bottom: 5px; text-transform: uppercase; }
+
+.tile-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.1); 
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 20px;
+    opacity: 0; 
+    transform: translateY(100%); 
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    z-index: 3;
+}
+
+.tile-overlay ul { list-style: none; margin-bottom: 15px; }
+.tile-overlay ul li { margin-bottom: 5px; font-size: 1.1rem; }
+.btn-arrow { font-weight: bold; border-bottom: 2px solid #fff; padding-bottom: 2px; }
+
+/* HOVER EFEKT */
+.tile:hover .tile-overlay { opacity: 1; transform: translateY(0); }
+.tile:hover .tile-content { transform: translateY(-50px); opacity: 0; }
+
+.tile-green { background: var(--logo-green); }
+.tile-red { background: var(--logo-red); }
+.tile-yellow { background: var(--logo-yellow); color: #222; }
+.tile-yellow .tile-icon, .tile-yellow .btn-arrow, .tile-yellow .tile-overlay { color: #222; }
+.tile-yellow .btn-arrow { border-color: #222; }
+.tile-dark { background: #333; }
+
+/* =========================================
+   6. OSTATNÍ SEKCE
+   ========================================= */
+.section-bg-alt { background: var(--bg-light); }
+.news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.news-item { background: #fff; padding: 20px; border-left: 4px solid var(--logo-green); box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.news-date { color: var(--logo-green); font-weight: bold; margin-bottom: 5px; }
+.read-more { color: var(--logo-red); font-weight: bold; font-size: 0.9rem; }
+
+/* INSTAGRAM IFRAME */
+.insta-widget-section { padding: 40px 0; background: #fff; border-top: 1px solid #eee; }
+.insta-widget-header { text-align: center; margin-bottom: 30px; }
+.insta-header-row { display: flex; justify-content: center; gap: 10px; align-items: center; }
+.insta-link-simple { color: #888; font-weight: 500; }
+
+.insta-iframe-container {
+    width: 100%;
+    max-width: 1000px;
+    height: 400px;
+    margin: 0 auto;
+    background: #f9f9f9;
+    position: relative;
+    border: 1px solid #eee;
+}
+.insta-iframe-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 2; position: relative;
+}
+.insta-placeholder-text {
+    position: absolute;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    color: #ccc; z-index: 1; text-align: center;
+}
+
+/* =========================================
+   8. KONTAKT (MODERNÍ KARTY)
+   ========================================= */
+
+/* Grid pro 3 karty vedle sebe */
+.contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.contact-box {
+    background: var(--white);
+    padding: 40px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    border: 1px solid #eee;
+    transition: transform 0.3s ease;
+}
+
+.contact-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* Kulaté pozadí pod ikonou */
+.contact-icon-circle {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; color: var(--white);
+}
+
+/* Barvy pozadí ikon podle loga */
+.green-bg { background-color: var(--logo-green); }
+.red-bg { background-color: var(--logo-red); }
+.yellow-bg { background-color: var(--logo-yellow); color: #333; } /* Tmavá ikona na žluté */
+
+.contact-box h3 {
+    font-size: 1.3rem; margin-bottom: 10px; color: var(--logo-black);
+}
+
+.contact-box p {
+    font-size: 1.1rem; margin-bottom: 10px; color: var(--text-light); line-height: 1.6;
+}
+.contact-box a { font-weight: 600; transition: 0.3s; }
+.contact-box a:hover { color: var(--logo-red); }
+
+.contact-label {
+    display: block; font-size: 0.85rem; color: #999; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;
+}
+
+/* Mapa na celou šířku kontejneru */
+.map-wrapper-wide {
+    width: 100%;
+    height: 450px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+}
+
+.map-wrapper-wide iframe {
+    width: 100%; height: 100%; border: none;
+}
+
+footer { background: #111; color: #888; padding: 20px 0; text-align: center; border-top: 4px solid var(--logo-yellow); }
+
+/* =========================================
+   MOBILNÍ OPTIMALIZACE
+   ========================================= */
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-menu {
+        position: absolute; top: 80px; left: 0; width: 100%;
+        background: var(--white); flex-direction: column; padding: 20px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1); display: none;
+    }
+    .nav-menu.active { display: flex; }
+    
+    .nav-links { flex-direction: column; width: 100%; text-align: center; gap: 15px; }
+    .nav-btn { width: 100%; text-align: center; }
+    
+    .hero { height: auto; padding: 60px 20px; }
+    .hero h1 { font-size: 1.8rem; }
+    
+    .action-grid { flex-wrap: wrap; }
+    .action-item { flex: 0 0 50%; border-bottom: 1px solid #333; border-right: none; }
+    .action-item:nth-child(odd) { border-right: 1px solid #333; }
+    
+    .tile-grid { grid-template-columns: 1fr; }
+    .tile { height: 220px; }
+    
+    .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+    .container { padding: 0 15px; }
+    .map-wrapper-wide { height: 300px; }
+}
+
+/* =========================================
+   NOVÁ SEKCE: 6 DŮVODŮ (Barvy dle loga)
+   ========================================= */
+
+.duvody-sekce {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.duvody-nadpis {
+    text-align: center;
+    color: var(--logo-black); /* Použita tvoje proměnná */
+    font-size: 2.2rem;
+    margin-bottom: 50px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.duvody-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.duvod-box {
+    background-color: #fff;
+    padding: 35px 30px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    border-top-width: 5px; /* Tlustý barevný proužek nahoře */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.duvod-box:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.duvod-cislo {
+    position: absolute;
+    top: -15px;
+    right: 15px;
+    font-size: 5rem;
+    font-weight: 900;
+    z-index: 0;
+    opacity: 0.1; /* Průhlednost čísla */
+    line-height: 1;
+}
+
+.duvod-box h3 {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 1;
+}
+
+.duvod-box p {
+    color: var(--text-main);
+    line-height: 1.6;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- BAREVNÉ VARIANTY (Použití tvých proměnných) --- */
+
+/* Zelená varianta */
+.box-green { border-top-color: var(--logo-green); }
+.box-green h3 { color: var(--logo-green); }
+.box-green .duvod-cislo { color: var(--logo-green); }
+
+/* Červená varianta */
+.box-red { border-top-color: var(--logo-red); }
+.box-red h3 { color: var(--logo-red); }
+.box-red .duvod-cislo { color: var(--logo-red); }
+
+/* Žlutá varianta */
+.box-yellow { border-top-color: var(--logo-yellow); }
+.box-yellow h3 { color: #d48806; /* Mírně tmavší žlutá pro čitelnost textu */ }
+.box-yellow .duvod-cislo { color: var(--logo-yellow); }
+
+/* Mobilní zobrazení */
+@media (max-width: 768px) {
+    .duvody-grid { grid-template-columns: 1fr; }
+    .duvody-nadpis { font-size: 1.8rem; }
+}
